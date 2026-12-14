@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 8ddc3b9929fed5d4ba9660344f50d19d
+guid: 64f1634fd7c364240a91495eba586ca1
 PluginImporter:
   externalObjects: {}
   serializedVersion: 3
@@ -22,7 +22,8 @@ PluginImporter:
         OS: OSX
     OSXUniversal:
       enabled: 1
-      settings: {}
+      settings:
+        CPU: AnyCPU
   userData: 
   assetBundleName: 
   assetBundleVariant: 

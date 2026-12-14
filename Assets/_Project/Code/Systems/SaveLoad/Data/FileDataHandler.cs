@@ -59,18 +59,26 @@ public class FileDataHandler
     public Dictionary<string, GameData> LoadAllProfiles()
     {
         Dictionary<string, GameData> profileDictionary = new Dictionary<string, GameData>();
-        IEnumerable<DirectoryInfo> dirInfos = new DirectoryInfo(_dataDirPath).EnumerateDirectories();
-        foreach(DirectoryInfo dirInfo in dirInfos)
+
+        if (!Directory.Exists(_dataDirPath))
         {
-            string profileId = dirInfo.Name;
-            string fullPath = Path.Combine(_dataDirPath, profileId, _dataFileName);
-            if (!File.Exists(fullPath))
+            return profileDictionary;
+        }
+
+        // Unity automatically creates internal folders (like "Unity/Analytics") inside Application.persistentDataPath.
+        // Searching for _dataFileName directly ensures only valid profile folders are loaded without hardcoding folder exclusions.
+        foreach (string saveFilePath in Directory.EnumerateFiles(_dataDirPath, _dataFileName, SearchOption.AllDirectories))
+        {
+            DirectoryInfo profileDir = Directory.GetParent(saveFilePath);
+            if (profileDir == null)
             {
-                Debug.LogWarning("Skipping directory when loading all profiles because it does not contain data: " + profileId + "!");
                 continue;
             }
+
+            string profileId = profileDir.Name;
             GameData profileData = Load(profileId);
-            if(profileData != null)
+
+            if (profileData != null)
             {
                 profileDictionary.Add(profileId, profileData);
             }
@@ -79,6 +87,7 @@ public class FileDataHandler
                 Debug.LogError("Tried to load profile but something went wrong with profile ID: " + profileId + "!");
             }
         }
+
         return profileDictionary;
     }
     public string MostRecentlyUpdatedProfileId

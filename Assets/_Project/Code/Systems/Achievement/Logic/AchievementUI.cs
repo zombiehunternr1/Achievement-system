@@ -57,6 +57,10 @@ public class AchievementUI : MonoBehaviour
 
     public void UpdateAchievementStatus(EventPayload payload)
     {
+        if (_achievementObjects.Count == 0)
+        {
+            return;
+        }
         AchievementStatusPayload status = EventReader.Get<AchievementStatusPayload>(payload);
         AchievementType achievement = status.Achievement;
         int objectIndex = _achievementObjects.FindIndex(obj => obj.AchievementId == achievement.AchievementId);
@@ -95,6 +99,8 @@ public class AchievementUI : MonoBehaviour
 
     public void ClearAchievementQueue()
     {
+        bool wasDisplayingPopup = _popupCooldownCoroutine != null || _queuedAchievements.Count > 0;
+
         if (_popupCooldownCoroutine != null)
         {
             StopCoroutine(_popupCooldownCoroutine);
@@ -102,7 +108,13 @@ public class AchievementUI : MonoBehaviour
         }
 
         _queuedAchievements.Clear();
+
+        if (wasDisplayingPopup)
+        {
+            EventDispatcher.Raise(_playPopUpDisplayStatus, "Hiding");
+        }
     }
+
 
     private void UpdateAchievementObject(int objectIndex, AchievementType achievement,
         bool isUnlocked, string progressionDisplay, bool isHidden)
@@ -155,7 +167,7 @@ public class AchievementUI : MonoBehaviour
         EventDispatcher.Raise(_playPopUpDisplayStatus, "Displaying");
 
         _soundEffect = RuntimeManager.CreateInstance(achievement.SoundEffect);
-        RuntimeManager.AttachInstanceToGameObject(_soundEffect, transform);
+        RuntimeManager.AttachInstanceToGameObject(_soundEffect, gameObject);
         _soundEffect.start();
         _soundEffect.release();
     }
