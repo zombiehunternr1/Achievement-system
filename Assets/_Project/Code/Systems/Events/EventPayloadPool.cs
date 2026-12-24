@@ -22,7 +22,6 @@ public static class EventPayloadPool
         payload.OnAcquire(key);
         return payload;
     }
-
     public static void Release(EventPayload payload)
     {
         if (payload == null || payload.IsInPool || _pool.Count >= MaxPoolSize)
@@ -32,7 +31,9 @@ public static class EventPayloadPool
         payload.OnRelease();
         _pool.Push(payload);
     }
-
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void OnReset() => _pool.Clear();
+    private static void OnReset()
+    {
+        _pool.Clear();
+    }
 }

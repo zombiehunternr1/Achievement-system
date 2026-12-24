@@ -4,7 +4,10 @@ public static class EventDispatcher
 {
     public static void Raise(EventChannel channel, params object[] values)
     {
-        if (!Validate(channel)) return;
+        if (!Validate(channel))
+        {
+            return;
+        }
 
         EventPayload payload = EventPayloadPool.Get(channel.Key);
         try

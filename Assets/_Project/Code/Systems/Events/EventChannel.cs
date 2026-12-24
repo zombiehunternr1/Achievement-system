@@ -1,10 +1,13 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using UnityEngine.Pool;
 
 [CreateAssetMenu(fileName = "EventChannel", menuName = "Events/Event Channel")]
 public class EventChannel : ScriptableObject
 {
+    private const int MaxDispatchDepth = 8;
     private static long _keyCounter;
 
     private ulong _key;
@@ -17,8 +20,7 @@ public class EventChannel : ScriptableObject
     }
 
     private readonly HashSet<EventListener> _listeners = new HashSet<EventListener>();
-    private readonly List<EventListener> _snapshot = new List<EventListener>();
-    private bool _isDispatching;
+    private int _dispatchDepth;
 
     private void OnEnable()
     {
@@ -27,28 +29,46 @@ public class EventChannel : ScriptableObject
             _key = (ulong)Interlocked.Increment(ref _keyCounter);
         }
         _listeners.Clear();
-        _snapshot.Clear();
-        _isDispatching = false;
+        _dispatchDepth = 0;
     }
 
     internal void Raise(EventPayload payload)
     {
-        if (_isDispatching)
+        if (_dispatchDepth >= MaxDispatchDepth)
         {
-            Debug.LogWarning($"[EventChannel] '{name}' raised while already dispatching. Skipping to prevent re-entrancy.");
+            Debug.LogError($"[EventChannel] '{name}' exceeded the maximum dispatch depth. Check for an event loop.", this);
             return;
         }
 
-        _isDispatching = true;
+        List<EventListener> snapshot = ListPool<EventListener>.Get();
+        _dispatchDepth++;
 
-        _snapshot.Clear();
-        _snapshot.AddRange(_listeners);
-
-        foreach (EventListener listener in _snapshot)
+        try
         {
-            listener.Handle(payload);
+            snapshot.AddRange(_listeners);
+
+            foreach (EventListener listener in snapshot)
+            {
+                if (!_listeners.Contains(listener))
+                {
+                    continue;
+                }
+
+                try
+                {
+                    listener.Handle(payload);
+                }
+                catch (Exception exception)
+                {
+                    Debug.LogException(exception, this);
+                }
+            }
         }
-        _isDispatching = false;
+        finally
+        {
+            _dispatchDepth--;
+            ListPool<EventListener>.Release(snapshot);
+        }
     }
 
     internal void Register(EventListener listener)
@@ -65,8 +85,7 @@ public class EventChannel : ScriptableObject
     private void OnDisable()
     {
         _listeners.Clear();
-        _snapshot.Clear();
-        _isDispatching = false;
+        _dispatchDepth = 0;
     }
 #endif
 }

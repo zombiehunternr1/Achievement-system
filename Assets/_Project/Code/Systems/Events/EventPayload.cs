@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 public sealed class EventPayload
 {
@@ -29,10 +30,17 @@ public sealed class EventPayload
     {
         if (value == null)
         {
+            Debug.LogWarning("[EventPayload] A null value was passed to Raise and has been skipped.");
             return;
         }
 
-        _data[value.GetType()] = value;
+        Type type = value.GetType();
+        if (_data.ContainsKey(type))
+        {
+            Debug.LogWarning($"[EventPayload] More than one value of type '{type.Name}' was passed to Raise. Only the last one is kept.");
+        }
+
+        _data[type] = value;
     }
 
     public T Get<T>()
