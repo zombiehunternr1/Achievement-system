@@ -44,19 +44,21 @@ public class CollectableSystem : MonoBehaviour
 
     public void UpdateData(EventPayload payload)
     {
-        GameData gameData = EventReader.Get<GameData>(payload);
-        bool isLoading = EventReader.Get<bool>(payload);
-
-        if (isLoading)
+        if (!EventReader.TryGet<SaveLoadRequest>(payload, out SaveLoadRequest request))
         {
-            LoadCollectableStatusFromGameData(gameData);
+            return;
+        }
+
+        if (request.IsLoading)
+        {
+            LoadCollectableStatusFromGameData(request.Data);
         }
         else
         {
-            SaveCollectableStatusToGameData(gameData);
+            SaveCollectableStatusToGameData(request.Data);
         }
 
-        EventDispatcher.Raise(_updateProgression, gameData);
+        EventDispatcher.Raise(_updateProgression, request.Data);
     }
 
     private void LoadCollectableStatusFromGameData(GameData gameData)

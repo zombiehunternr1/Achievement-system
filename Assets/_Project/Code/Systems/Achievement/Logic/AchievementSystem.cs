@@ -182,22 +182,23 @@ public class AchievementSystem : MonoBehaviour
     #endregion
 
     #region Saving & Loading
-
     public void UpdateData(EventPayload payload)
     {
-        GameData gameData = EventReader.Get<GameData>(payload);
-        bool isLoading = EventReader.Get<bool>(payload);
-
-        if (isLoading)
+        if (!EventReader.TryGet<SaveLoadRequest>(payload, out SaveLoadRequest request))
         {
-            LoadAchievementDataFromGameData(gameData);
+            return;
+        }
+
+        if (request.IsLoading)
+        {
+            LoadAchievementDataFromGameData(request.Data);
         }
         else
         {
-            SaveAchievementDataToGameData(gameData);
+            SaveAchievementDataToGameData(request.Data);
         }
 
-        EventDispatcher.Raise(_updateProgression, gameData);
+        EventDispatcher.Raise(_updateProgression, request.Data);
     }
 
     private void LoadAchievementDataFromGameData(GameData gameData)

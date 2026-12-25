@@ -83,19 +83,9 @@ public class CollectableData
     {
         if (_collectableRequirement == CollectableRequirementType.SingleCollectable)
         {
-            if (collectable.ItemAmountType == CollectionItemAmount.SingleItem)
-            {
-                return _collectableReference != null && _collectableReference.IsMatchingId(collectable.CollectableId);
-            }
-            for (int i = 0; i < _collectableReference.MultiCollectables; i++)
-            {
-                if (_collectableReference.IsMatchingIdInList(i, collectable.CollectableIdFromList(i)))
-                {
-                    return true;
-                }
-            }
-            return false;
+            return _collectableReference != null && _collectableReference == collectable;
         }
+
         return _collectableListReference.CollectablesList.Contains(collectable);
     }
     private Dictionary<CollectibleType, int> GetCollectableTotalPerCategory()

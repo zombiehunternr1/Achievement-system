@@ -37,6 +37,10 @@ public class FileDataHandler
                     dataToLoad = EncryptDecrypt(dataToLoad);
                 }
                 loadedData = JsonUtility.FromJson<GameData>(dataToLoad);
+                if (loadedData == null)
+                {
+                    throw new Exception("Save file is empty.");
+                }
             }
             catch(Exception exceptionMessage)
             {

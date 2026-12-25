@@ -19,7 +19,24 @@ public class ProgressionUIController : MonoBehaviour
     public void UpdateUIDisplay(EventPayload payload)
     {
         GameData gameData = EventReader.Get<GameData>(payload);
+        RefreshDisplay(gameData);
+    }
 
+    public void UpdateData(EventPayload payload)
+    {
+        if (!EventReader.TryGet<SaveLoadRequest>(payload, out SaveLoadRequest request))
+        {
+            return;
+        }
+
+        if (request.IsLoading)
+        {
+            RefreshDisplay(request.Data);
+        }
+    }
+
+    private void RefreshDisplay(GameData gameData)
+    {
         _totalCompletionProgressionText.text = gameData.PercentageTotalComplete.ToString() + "%";
         _totalCompletionProgressionSlider.value = gameData.PercentageTotalComplete;
 
@@ -28,15 +45,5 @@ public class ProgressionUIController : MonoBehaviour
 
         _achievementProgressionText.text = gameData.PercentageAchievementsComplete.ToString() + "%";
         _achievementProgressionSlider.value = gameData.PercentageAchievementsComplete;
-    }
-
-    public void UpdateData(EventPayload payload)
-    {
-        bool isLoading = EventReader.Get<bool>(payload);
-
-        if (isLoading)
-        {
-            UpdateUIDisplay(payload);
-        }
     }
 }

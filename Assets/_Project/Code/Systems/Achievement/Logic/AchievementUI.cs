@@ -51,7 +51,7 @@ public class AchievementUI : MonoBehaviour
                 achievementObject.DisableLock();
             }
 
-            UpdateAchievementObject(i, achievement, false, string.Empty, achievement.IsHidden);
+            UpdateAchievementObject(_achievementObjects.Count - 1, achievement, false, string.Empty, achievement.IsHidden);
         }
     }
 

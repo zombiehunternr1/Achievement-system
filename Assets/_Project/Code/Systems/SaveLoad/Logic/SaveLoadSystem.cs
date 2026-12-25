@@ -23,6 +23,7 @@ public class SaveLoadSystem : MonoBehaviour
     private GameData _gameData;
     private FileDataHandler _dataHandler;
     private string _selectedProfileId = "";
+    private bool _isLoading;
 
     private void Awake()
     {
@@ -73,13 +74,30 @@ public class SaveLoadSystem : MonoBehaviour
             return;
         }
 
-        await LoadAllSystems();
+        _isLoading = true;
+        try
+        {
+            await LoadAllSystems();
+        }
+        finally
+        {
+            _isLoading = false;
+        }
+
         EventDispatcher.Raise(_updateProgression, _gameData);
     }
 
     public void SaveGame()
     {
-        if (_disableDataPersistence) return;
+        if (_disableDataPersistence)
+        {
+            return;
+        }
+
+        if (_isLoading)
+        {
+            return;
+        }
 
         if (_gameData == null)
         {
@@ -107,15 +125,17 @@ public class SaveLoadSystem : MonoBehaviour
 
     private async Task LoadAllSystems()
     {
-        EventDispatcher.Raise(_updateCollectableData, _gameData, true);
+        SaveLoadRequest request = new SaveLoadRequest(_gameData, true);
+        EventDispatcher.Raise(_updateCollectableData, request);
         await Task.Yield();
-        EventDispatcher.Raise(_updateAchievementData, _gameData, true);
+        EventDispatcher.Raise(_updateAchievementData, request);
     }
 
     private void SaveAllSystems()
     {
-        EventDispatcher.Raise(_updateCollectableData, _gameData, false);
-        EventDispatcher.Raise(_updateAchievementData, _gameData, false);
+        SaveLoadRequest request = new SaveLoadRequest(_gameData, false);
+        EventDispatcher.Raise(_updateCollectableData, request);
+        EventDispatcher.Raise(_updateAchievementData, request);
     }
 
     private void OnApplicationQuit()
