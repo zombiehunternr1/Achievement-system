@@ -64,7 +64,7 @@ public class AchievementObject : AchievementDisplayBase
         if (progression.Contains("/"))
         {
             string[] parts = progression.Split('/');
-            if (parts.Length == 2 && int.TryParse(parts[0].Trim(), out int currentAmount) && int.TryParse(parts[1].Trim(), out int goalAmount))
+            if (parts.Length == 2 && float.TryParse(parts[0].Trim(), out float currentAmount) && float.TryParse(parts[1].Trim(), out float goalAmount))
             {
                 _progressSlider.maxValue = goalAmount;
                 _progressSlider.value = currentAmount;

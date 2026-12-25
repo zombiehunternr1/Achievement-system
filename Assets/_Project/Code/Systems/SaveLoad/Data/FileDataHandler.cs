@@ -187,20 +187,10 @@ public class FileDataHandler
     private string EncryptDecrypt(string data)
     {
         StringBuilder modifiedData = new StringBuilder(data.Length);
-        int keyLength = _encryptionCodeWord.Length;
-        for(int i = 0; i < data.Length; i++)
+        for (int i = 0; i < data.Length; i++)
         {
-            int keyIndex = i - (i / keyLength) * keyLength;
-            char modifiedChar;
-            if (data[i] >= _encryptionCodeWord[keyIndex])
-            {
-                modifiedChar = (char)(data[i] - _encryptionCodeWord[keyIndex]);
-            }
-            else
-            {
-                modifiedChar = (char)(data[i] + _encryptionCodeWord[keyIndex]);
-            }
-            modifiedData.Append(modifiedChar);
+            char keyCharacter = _encryptionCodeWord[i % _encryptionCodeWord.Length];
+            modifiedData.Append((char)(data[i] ^ keyCharacter));
         }
         return modifiedData.ToString();
     }

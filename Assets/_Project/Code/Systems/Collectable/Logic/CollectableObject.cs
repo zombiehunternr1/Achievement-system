@@ -24,7 +24,12 @@ public class CollectableObject : CollectableObjectBase
             return;
         }
 
-        if (_collectable.CollectionType == ProcessingType.Instantly && !_collectable.IsCollected)
+        if (_collectable.IsCollected)
+        {
+            return;
+        }
+
+        if (_collectable.CollectionType == ProcessingType.Instantly)
         {
             SetAsCollected();
             return;
