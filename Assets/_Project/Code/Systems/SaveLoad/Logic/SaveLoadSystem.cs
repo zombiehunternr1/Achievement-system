@@ -121,6 +121,10 @@ public class SaveLoadSystem : MonoBehaviour
             _selectedProfileId = _profileName;
             Debug.LogWarning("Overrode selected profile ID with test ID: " + _profileName);
         }
+        if (string.IsNullOrEmpty(_selectedProfileId))
+        {
+            _selectedProfileId = _profileName;
+        }
     }
 
     private async Task LoadAllSystems()
