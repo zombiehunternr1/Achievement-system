@@ -1,6 +1,7 @@
 using UnityEditor;
 using UnityEditorInternal;
 using UnityEngine;
+using System.Collections.Generic;
 
 [CustomEditor(typeof(CollectableItem))]
 public class CollectableItemEditor : Editor
@@ -151,6 +152,47 @@ public class CollectableItemEditor : Editor
                 break;
         }
 
+        if ((CollectionItemAmount)_itemAmountTypeProp.enumValueIndex == CollectionItemAmount.MultipleItems)
+        {
+            DrawMissingReferences();
+        }
         serializedObject.ApplyModifiedProperties();
+    }
+    private void DrawMissingReferences()
+    {
+        HashSet<string> sceneIds = new HashSet<string>();
+
+        foreach (CollectableObject collectableObject in Resources.FindObjectsOfTypeAll<CollectableObject>())
+        {
+            if (!EditorUtility.IsPersistent(collectableObject))
+            {
+                sceneIds.Add(collectableObject.ObjectId);
+            }
+        }
+
+        int indexToRemove = -1;
+
+        for (int i = 0; i < _multiCollectablesStatusProp.arraySize; i++)
+        {
+            SerializedProperty element = _multiCollectablesStatusProp.GetArrayElementAtIndex(i);
+            string id = element.FindPropertyRelative("_collectableId").stringValue;
+
+            if (sceneIds.Contains(id))
+            {
+                continue;
+            }
+
+            EditorGUILayout.HelpBox("Row " + (i + 1) + " has no object in the open scenes: " + id, MessageType.Warning);
+
+            if (GUILayout.Button("Remove row " + (i + 1)))
+            {
+                indexToRemove = i;
+            }
+        }
+
+        if (indexToRemove >= 0)
+        {
+            _multiCollectablesStatusProp.DeleteArrayElementAtIndex(indexToRemove);
+        }
     }
 }

@@ -19,31 +19,26 @@ public abstract class CollectableObjectBase : MonoBehaviour
 
     private void OnEnable()
     {
+        Register();
+    }
+
+    private void OnDisable()
+    {
         if (string.IsNullOrEmpty(_objectId))
         {
             return;
         }
 
-        if (!_collectableObjectsBaseRegistry.ContainsKey(_objectId))
+        if (_collectableObjectsBaseRegistry.TryGetValue(_objectId, out CollectableObjectBase registeredObject)
+            && registeredObject == this)
         {
-            _collectableObjectsBaseRegistry.Add(_objectId, this);
+            _collectableObjectsBaseRegistry.Remove(_objectId);
         }
-    }
-
-    private void OnDisable()
-    {
-        _collectableObjectsBaseRegistry.Remove(_objectId);
     }
 
     private void OnValidate()
     {
         ValidateObjectId();
-    }
-
-    private bool IsDuplicateId()
-    {
-        return _collectableObjectsBaseRegistry.TryGetValue(_objectId, out CollectableObjectBase existingObject)
-            && existingObject != this;
     }
 
     public void ValidateObjectId()
@@ -52,10 +47,34 @@ public abstract class CollectableObjectBase : MonoBehaviour
         {
             GenerateNewId();
         }
+
+        Register();
+    }
+
+    private void Register()
+    {
+        if (string.IsNullOrEmpty(_objectId) || IsDuplicateId())
+        {
+            return;
+        }
+
+        _collectableObjectsBaseRegistry[_objectId] = this;
+    }
+
+    private bool IsDuplicateId()
+    {
+        return _collectableObjectsBaseRegistry.TryGetValue(_objectId, out CollectableObjectBase existingObject)
+            && existingObject != null
+            && existingObject != this;
     }
 
     private void GenerateNewId()
     {
         _objectId = System.Guid.NewGuid().ToString();
+
+#if UNITY_EDITOR
+        UnityEditor.EditorUtility.SetDirty(this);
+        UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(this);
+#endif
     }
 }
