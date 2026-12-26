@@ -1,0 +1,18 @@
+{
+    "name": "Systems.Bridges.CollectableAchievement.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:350170bb4ed6f4c4a9e53811f4464de9"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,17 @@
+{
+    "name": "Systems.SaveLoad",
+    "rootNamespace": "",
+    "references": [
+        "GUID:fe64cc72c89ef1749aefdea90c463c6e",
+        "GUID:335f2abbebb587148aded50d5ea4db89"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

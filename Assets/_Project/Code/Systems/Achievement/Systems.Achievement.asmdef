@@ -1,0 +1,21 @@
+{
+    "name": "Systems.Achievement",
+    "rootNamespace": "",
+    "references": [
+        "GUID:335f2abbebb587148aded50d5ea4db89",
+        "GUID:fe64cc72c89ef1749aefdea90c463c6e",
+        "GUID:2c80f3f4697a6864d8638859702a90fb",
+        "GUID:6055be8ebefd69e48b49212b09b47b2f",
+        "GUID:2bafac87e7f4b9b418d9448d219b01ab",
+        "GUID:0c752da273b17c547ae705acf0f2adf2"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

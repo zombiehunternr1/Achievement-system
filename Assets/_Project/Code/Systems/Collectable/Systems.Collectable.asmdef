@@ -1,0 +1,18 @@
+{
+    "name": "Systems.Collectable",
+    "rootNamespace": "",
+    "references": [
+        "GUID:335f2abbebb587148aded50d5ea4db89",
+        "GUID:fe64cc72c89ef1749aefdea90c463c6e",
+        "GUID:2c80f3f4697a6864d8638859702a90fb"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

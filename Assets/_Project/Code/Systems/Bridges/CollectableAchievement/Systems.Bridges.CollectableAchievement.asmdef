@@ -1,0 +1,18 @@
+{
+    "name": "Systems.Bridges.CollectableAchievement",
+    "rootNamespace": "",
+    "references": [
+        "GUID:fe64cc72c89ef1749aefdea90c463c6e",
+        "GUID:04470fb59867b754dbdde200f5615897",
+        "GUID:607c4046745c45048b4ee3d1ea46c657"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

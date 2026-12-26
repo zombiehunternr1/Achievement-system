@@ -1,0 +1,18 @@
+{
+    "name": "Systems.Collectable.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:607c4046745c45048b4ee3d1ea46c657"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
