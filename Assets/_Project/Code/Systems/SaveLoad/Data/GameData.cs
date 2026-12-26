@@ -1,13 +1,12 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 [Serializable]
 public class GameData
 {
     [SerializeField] private long _lastUpdated;
-    [SerializeField] private SerializableDictionary<string, AchievementDTO> _achievementsData;
-    [SerializeField] private SerializableDictionary<string, CollectableStatusDTO> _collectablesStatusData;
+    [SerializeField] private SerializableDictionary<string, SaveSection> _sections = new SerializableDictionary<string, SaveSection>();
+
     public long LastUpdated
     {
         get
@@ -15,107 +14,63 @@ public class GameData
             return _lastUpdated;
         }
     }
-    public SerializableDictionary<string, CollectableStatusDTO> CollectablesStatusData
-    {
-        get
-        {
-            return _collectablesStatusData;
-        }
-    }
-    public SerializableDictionary<string, AchievementDTO> AchievementsData
-    {
-        get
-        {
-            return _achievementsData;
-        }
-    }
-    public GameData()
-    {
-        _achievementsData = new SerializableDictionary<string, AchievementDTO>();
-        _collectablesStatusData = new SerializableDictionary<string, CollectableStatusDTO>();
-    }
-    public int PercentageAchievementsComplete
-    {
-        get
-        {
-            if (_achievementsData.Count == 0)
-            {
-                return 0;
-            }
-            int totalUnlocked = 0;
-            foreach(AchievementDTO achievementDTO in _achievementsData.Values)
-            {
-                if (achievementDTO.IsUnlocked)
-                {
-                    totalUnlocked++;
-                }
-            }
-            return totalUnlocked * 100 / _achievementsData.Count;
-        }
-    }
-    public int PercentageCollectionComplete
-    {
-        get
-        {
-            if (_collectablesStatusData.Count == 0)
-            {
-                return 0;
-            }
-            int totalUnlocked = 0;
-            foreach(CollectableStatusDTO collectableStatus in _collectablesStatusData.Values)
-            {
-                if (collectableStatus.IsCollected)
-                {
-                    totalUnlocked++;
-                }
-            }
-            return totalUnlocked * 100 / _collectablesStatusData.Count;
-        }
-    }
+
     public int PercentageTotalComplete
     {
         get
         {
-            int totalDataCount = _achievementsData.Count + _collectablesStatusData.Count;
-            if (totalDataCount == 0)
-            {
-                return 0;
-            }
-            return TotalDataCompletion * 100 / totalDataCount;
-        }
-    }
-    private int TotalDataCompletion
-    {
-        get
-        {
+            int completedCount = 0;
             int totalCount = 0;
-            foreach (KeyValuePair<string, CollectableStatusDTO> collectableStatusPair in _collectablesStatusData)
+
+            foreach (SaveSection section in _sections.Values)
             {
-                if (collectableStatusPair.Value.IsCollected)
-                {
-                    totalCount++;
-                }
+                completedCount += section.CompletedCount;
+                totalCount += section.TotalCount;
             }
-            foreach (KeyValuePair<string, AchievementDTO> achievementPair in _achievementsData)
-            {
-                if (achievementPair.Value.IsUnlocked)
-                {
-                    totalCount++;
-                }
-            }
-            return totalCount;
+
+            return CalculatePercentage(completedCount, totalCount);
         }
     }
+
+    public int GetSectionPercentage(string key)
+    {
+        if (_sections.TryGetValue(key, out SaveSection section))
+        {
+            return CalculatePercentage(section.CompletedCount, section.TotalCount);
+        }
+
+        return 0;
+    }
+
+    public void SetSection(string key, object data, int completedCount, int totalCount)
+    {
+        _sections[key] = new SaveSection(JsonUtility.ToJson(data), completedCount, totalCount);
+    }
+
+    public bool TryGetSection<T>(string key, out T data) where T : class
+    {
+        if (_sections.TryGetValue(key, out SaveSection section))
+        {
+            data = JsonUtility.FromJson<T>(section.Json);
+            return data != null;
+        }
+
+        data = null;
+        return false;
+    }
+
     public void SetLastUpdated(long value)
     {
         _lastUpdated = value;
     }
-    public void SetTotalAchievementsData(string idValue, string achievementTitle, bool isUnlocked, float currentAmount)
+
+    private int CalculatePercentage(int completedCount, int totalCount)
     {
-        _achievementsData[idValue] = new AchievementDTO(achievementTitle, isUnlocked, currentAmount);
-    }
-    public void SetTotalCollectablesStatusData(string idValue, string collectableName, bool isCollected, float currentAmountValue)
-    {
-        _collectablesStatusData[idValue] = new CollectableStatusDTO(collectableName, isCollected, currentAmountValue);
+        if (totalCount == 0)
+        {
+            return 0;
+        }
+
+        return completedCount * 100 / totalCount;
     }
 }

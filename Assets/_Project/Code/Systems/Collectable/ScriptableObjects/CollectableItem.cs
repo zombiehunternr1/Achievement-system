@@ -13,79 +13,69 @@ public class CollectableItem : CollectableBase
         }
     }
 
-    public void LoadCollectableStatus(GameData gameData)
+    public void LoadCollectableStatus(CollectableSaveData saveData)
     {
         if (ItemAmountType == CollectionItemAmount.SingleItem)
         {
-            LoadSingleCollectableStatus(gameData);
+            LoadSingleCollectableStatus(saveData);
         }
         else
         {
-            LoadMultiCollectableStatus(gameData);
+            LoadMultiCollectableStatus(saveData);
         }
     }
 
-    public void SaveCollectableStatus(GameData gameData)
+    public void SaveCollectableStatus(CollectableSaveData saveData)
     {
         if (ItemAmountType == CollectionItemAmount.SingleItem)
         {
-            SaveSingleCollectableStatus(gameData);
+            SaveSingleCollectableStatus(saveData);
         }
         else
         {
-            SaveMultiCollectableStatus(gameData);
+            SaveMultiCollectableStatus(saveData);
         }
     }
 
-    private void LoadSingleCollectableStatus(GameData gameData)
+    private void LoadSingleCollectableStatus(CollectableSaveData saveData)
     {
-        if (!gameData.CollectablesStatusData.TryGetValue(CollectableId, out CollectableStatusDTO collectableStatusDTO))
+        if (!saveData.Statuses.TryGetValue(CollectableId, out CollectableStatusDTO status))
         {
             SetCollectableStatus(false);
             SetCurrentAmount(0);
             return;
         }
 
-        SetCollectableStatus(collectableStatusDTO.IsCollected);
-        SetCurrentAmount(collectableStatusDTO.CurrentAmount);
+        SetCollectableStatus(status.IsCollected);
+        SetCurrentAmount(status.CurrentAmount);
     }
 
-    private void LoadMultiCollectableStatus(GameData gameData)
+    private void LoadMultiCollectableStatus(CollectableSaveData saveData)
     {
         for (int i = 0; i < MultiCollectables; i++)
         {
-            if (!gameData.CollectablesStatusData.TryGetValue(CollectableIdFromList(i), out CollectableStatusDTO collectableStatusDTO))
+            if (!saveData.Statuses.TryGetValue(CollectableIdFromList(i), out CollectableStatusDTO status))
             {
                 SetCollectableStatusFromList(i, false);
                 SetCurrentAmountFromList(i, 0);
                 continue;
             }
 
-            SetCollectableStatusFromList(i, collectableStatusDTO.IsCollected);
-            SetCurrentAmountFromList(i, collectableStatusDTO.CurrentAmount);
+            SetCollectableStatusFromList(i, status.IsCollected);
+            SetCurrentAmountFromList(i, status.CurrentAmount);
         }
     }
 
-    private void SaveSingleCollectableStatus(GameData gameData)
+    private void SaveSingleCollectableStatus(CollectableSaveData saveData)
     {
-        gameData.SetTotalCollectablesStatusData(
-            CollectableId,
-            name,
-            IsCollected,
-            CurrentAmount
-        );
+        saveData.SetStatus(CollectableId, name, IsCollected, CurrentAmount);
     }
 
-    private void SaveMultiCollectableStatus(GameData gameData)
+    private void SaveMultiCollectableStatus(CollectableSaveData saveData)
     {
         for (int i = 0; i < MultiCollectables; i++)
         {
-            gameData.SetTotalCollectablesStatusData(
-                CollectableIdFromList(i),
-                name,
-                IsCollectedFromList(i),
-                CurrentAmountFromList(i)
-            );
+            saveData.SetStatus(CollectableIdFromList(i), name, IsCollectedFromList(i), CurrentAmountFromList(i));
         }
     }
 }

@@ -158,9 +158,9 @@ public class AchievementType : AchievementBase
         }
     }
 
-    public void SaveAchievementStatus(GameData gameData, bool isUnlocked)
+    public void SaveAchievementStatus(AchievementSaveData saveData, bool isUnlocked)
     {
-        gameData.SetTotalAchievementsData(
+        saveData.SetAchievement(
             AchievementId,
             Title,
             isUnlocked,

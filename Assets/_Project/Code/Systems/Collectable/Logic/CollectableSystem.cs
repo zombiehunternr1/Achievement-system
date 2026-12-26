@@ -1,10 +1,12 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class CollectableSystem : MonoBehaviour
 {
     [Header("Collectable References")]
     [SerializeField] private CollectableList _allCollectablesListReference;
+
+    [Header("Saving")]
+    [SerializeField] private string _saveKey = "Collectables";
 
     [Header("Event Channels")]
     [SerializeField] private EventChannel _checkCollectableRequest;
@@ -63,9 +65,14 @@ public class CollectableSystem : MonoBehaviour
 
     private void LoadCollectableStatusFromGameData(GameData gameData)
     {
+        if (!gameData.TryGetSection(_saveKey, out CollectableSaveData saveData))
+        {
+            saveData = new CollectableSaveData();
+        }
+
         foreach (CollectableItem collectable in _allCollectablesListReference.CollectablesList)
         {
-            collectable.LoadCollectableStatus(gameData);
+            collectable.LoadCollectableStatus(saveData);
         }
 
         EventDispatcher.Raise(_updateCollectablesStatus, gameData);
@@ -73,11 +80,14 @@ public class CollectableSystem : MonoBehaviour
 
     private void SaveCollectableStatusToGameData(GameData gameData)
     {
+        CollectableSaveData saveData = new CollectableSaveData();
+
         foreach (CollectableItem collectable in _allCollectablesListReference.CollectablesList)
         {
-            collectable.SaveCollectableStatus(gameData);
+            collectable.SaveCollectableStatus(saveData);
         }
-    }
 
+        gameData.SetSection(_saveKey, saveData, saveData.CollectedCount, saveData.Statuses.Count);
+    }
     #endregion
 }

@@ -7,6 +7,8 @@ public class AchievementSystem : MonoBehaviour
 {
     [Header("Achievement List Reference")]
     [SerializeField] private AchievementTypeList _allAchievementsListReference;
+    [Header("Saving")]
+    [SerializeField] private string _saveKey = "Achievements";
 
     [Header("Event Channels")]
     [SerializeField] private EventChannel _setupAchievementUI;
@@ -203,12 +205,17 @@ public class AchievementSystem : MonoBehaviour
 
     private void LoadAchievementDataFromGameData(GameData gameData)
     {
+        if (!gameData.TryGetSection(_saveKey, out AchievementSaveData saveData))
+        {
+            saveData = new AchievementSaveData();
+        }
+
         List<AchievementType> allAchievements = _allAchievementsListReference.AllAchievements;
 
         for (int i = 0; i < allAchievements.Count; i++)
         {
             AchievementType achievement = allAchievements[i];
-            gameData.AchievementsData.TryGetValue(achievement.AchievementId, out AchievementDTO dto);
+            saveData.Achievements.TryGetValue(achievement.AchievementId, out AchievementDTO dto);
 
             bool isUnlocked = false;
 
@@ -225,10 +232,14 @@ public class AchievementSystem : MonoBehaviour
 
     private void SaveAchievementDataToGameData(GameData gameData)
     {
+        AchievementSaveData saveData = new AchievementSaveData();
+
         foreach (AchievementType achievement in _allAchievementsListReference.AllAchievements)
         {
-            achievement.SaveAchievementStatus(gameData, IsUnlocked(achievement.AchievementId));
+            achievement.SaveAchievementStatus(saveData, IsUnlocked(achievement.AchievementId));
         }
+
+        gameData.SetSection(_saveKey, saveData, saveData.UnlockedCount, saveData.Achievements.Count);
     }
 
     #endregion

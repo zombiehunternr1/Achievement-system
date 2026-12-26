@@ -15,6 +15,9 @@ public class ProgressionUIController : MonoBehaviour
     [Header("Achievements")]
     [SerializeField] private TextMeshProUGUI _achievementProgressionText;
     [SerializeField] private Slider _achievementProgressionSlider;
+    [Header("Save Keys")]
+    [SerializeField] private string _collectionSaveKey = "Collectables";
+    [SerializeField] private string _achievementSaveKey = "Achievements";
 
     public void UpdateUIDisplay(EventPayload payload)
     {
@@ -40,10 +43,12 @@ public class ProgressionUIController : MonoBehaviour
         _totalCompletionProgressionText.text = gameData.PercentageTotalComplete.ToString() + "%";
         _totalCompletionProgressionSlider.value = gameData.PercentageTotalComplete;
 
-        _collectionProgressionText.text = gameData.PercentageCollectionComplete.ToString() + "%";
-        _collectionProgressionSlider.value = gameData.PercentageCollectionComplete;
+        int collectionPercentage = gameData.GetSectionPercentage(_collectionSaveKey);
+        _collectionProgressionText.text = collectionPercentage.ToString() + "%";
+        _collectionProgressionSlider.value = collectionPercentage;
 
-        _achievementProgressionText.text = gameData.PercentageAchievementsComplete.ToString() + "%";
-        _achievementProgressionSlider.value = gameData.PercentageAchievementsComplete;
+        int achievementPercentage = gameData.GetSectionPercentage(_achievementSaveKey);
+        _achievementProgressionText.text = achievementPercentage.ToString() + "%";
+        _achievementProgressionSlider.value = achievementPercentage;
     }
 }
