@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class SaveLoadSystem : MonoBehaviour
 {
@@ -16,8 +18,10 @@ public class SaveLoadSystem : MonoBehaviour
 
     [Header("Event Channels")]
     [SerializeField] private EventChannel _resetGame;
-    [SerializeField] private EventChannel _updateAchievementData;
-    [SerializeField] private EventChannel _updateCollectableData;
+    [Header("Save Participants (load order: top to bottom)")]
+    [Tooltip("One 'Update Data' channel per system that saves and loads. Put systems that others depend on first, e.g. collectables before achievements.")]
+    [FormerlySerializedAs("_dataChannels")]
+    [SerializeField] private List<EventChannel> _saveLoadChannels = new List<EventChannel>();
     [SerializeField] private EventChannel _updateProgression;
 
     private GameData _gameData;
@@ -130,16 +134,20 @@ public class SaveLoadSystem : MonoBehaviour
     private async Task LoadAllSystems()
     {
         SaveLoadRequest request = new SaveLoadRequest(_gameData, true);
-        EventDispatcher.Raise(_updateCollectableData, request);
-        await Task.Yield();
-        EventDispatcher.Raise(_updateAchievementData, request);
+        foreach (EventChannel channel in _saveLoadChannels)
+        {
+            EventDispatcher.Raise(channel, request);
+            await Task.Yield();
+        }
     }
 
     private void SaveAllSystems()
     {
         SaveLoadRequest request = new SaveLoadRequest(_gameData, false);
-        EventDispatcher.Raise(_updateCollectableData, request);
-        EventDispatcher.Raise(_updateAchievementData, request);
+        foreach (EventChannel channel in _saveLoadChannels)
+        {
+            EventDispatcher.Raise(channel, request);
+        }
     }
 
     private void OnApplicationQuit()

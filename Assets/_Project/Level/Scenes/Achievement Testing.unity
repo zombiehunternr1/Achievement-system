@@ -2757,8 +2757,9 @@ MonoBehaviour:
   _overrideSelectedProfileId: 1
   _profileName: Game Data
   _resetGame: {fileID: 11400000, guid: 8ab3a732e2533c343946203d2a3c9f78, type: 2}
-  _updateAchievementData: {fileID: 11400000, guid: ed69bb0f852066a47b4ca69a32a9b5a7, type: 2}
-  _updateCollectableData: {fileID: 11400000, guid: fbda98f2712b0d644b2a15f40f6e3f94, type: 2}
+  _saveLoadChannels:
+  - {fileID: 11400000, guid: fbda98f2712b0d644b2a15f40f6e3f94, type: 2}
+  - {fileID: 11400000, guid: ed69bb0f852066a47b4ca69a32a9b5a7, type: 2}
   _updateProgression: {fileID: 11400000, guid: a7e0f0aeeda2473439be3aa36ecce13c, type: 2}
 --- !u!114 &535528401
 MonoBehaviour:
@@ -4663,6 +4664,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _allAchievementsListReference: {fileID: 11400000, guid: 32868580b934e7b45a3e761334a0e790, type: 2}
+  _saveKey: Achievements
   _setupAchievementUI: {fileID: 11400000, guid: 1a5196975c0cd1c49a70526166a19db5, type: 2}
   _updateAchievementUIStatus: {fileID: 11400000, guid: cb3222d8f2dc12440a7bb944ea942f28, type: 2}
   _achievementUnlockedUI: {fileID: 11400000, guid: ef03d237ba16f944fad99e4a235f65da, type: 2}
@@ -6107,6 +6109,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _allCollectablesListReference: {fileID: 11400000, guid: 88fd27b1fda6fff44996a708495693cf, type: 2}
+  _saveKey: Collectables
   _checkCollectableRequest: {fileID: 11400000, guid: fc9ea0dce9050474c9fdd221b087e423, type: 2}
   _updateCollectablesStatus: {fileID: 11400000, guid: 84f128e9881535844be83463b9b42a8b, type: 2}
   _updateProgression: {fileID: 11400000, guid: a7e0f0aeeda2473439be3aa36ecce13c, type: 2}
@@ -8185,6 +8188,8 @@ MonoBehaviour:
   _collectionProgressionSlider: {fileID: 1861706321}
   _achievementProgressionText: {fileID: 259419546}
   _achievementProgressionSlider: {fileID: 1943172762}
+  _collectionSaveKey: Collectables
+  _achievementSaveKey: Achievements
 --- !u!114 &1740494979
 MonoBehaviour:
   m_ObjectHideFlags: 0
