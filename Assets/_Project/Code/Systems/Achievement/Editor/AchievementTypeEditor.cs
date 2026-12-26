@@ -1,4 +1,3 @@
-using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 
@@ -27,10 +26,9 @@ public class AchievementTypeEditor : Editor
         _goalFloatAmountProp,
         _isUnlockAfterAchievementProp,
         _unlockAfterAchievementsProp,
-        _requirementExtensionProp;
+        _requirementProp;
 
     private MonoScript _monoScript;
-    private bool _hasRequirementExtension;
 
     private void OnEnable()
     {
@@ -55,30 +53,8 @@ public class AchievementTypeEditor : Editor
         _goalFloatAmountProp = serializedObject.FindProperty("_valueData._goalFloatAmount");
         _isUnlockAfterAchievementProp = serializedObject.FindProperty("_isUnlockedAfterAchievement");
         _unlockAfterAchievementsProp = serializedObject.FindProperty("_unlockAfterAchievements");
-
-        _requirementExtensionProp = FindRequirementExtensionProperty();
-        _hasRequirementExtension = _requirementExtensionProp != null;
+        _requirementProp = serializedObject.FindProperty("_requirement");
     }
-
-    private SerializedProperty FindRequirementExtensionProperty()
-    {
-        FieldInfo[] fields = target.GetType().GetFields(
-            BindingFlags.NonPublic | BindingFlags.Instance);
-
-        foreach (FieldInfo field in fields)
-        {
-            object[] attributes = field.GetCustomAttributes(
-                typeof(AchievementRequirementDataAttribute), true);
-
-            if (attributes.Length > 0)
-            {
-                return serializedObject.FindProperty(field.Name);
-            }
-        }
-
-        return null;
-    }
-
     public override void OnInspectorGUI()
     {
         _monoScript = MonoScript.FromScriptableObject((ScriptableObject)target);
@@ -149,19 +125,12 @@ public class AchievementTypeEditor : Editor
                 }
             case CompletionRequirementType.CollectableRequirement:
                 {
-                    if (!_hasRequirementExtension)
+                    EditorGUILayout.PropertyField(_requirementProp, new GUIContent("Requirement"));
+
+                    if (_requirementProp.objectReferenceValue == null)
                     {
-                        EditorGUILayout.HelpBox(
-                            "No requirement extension found. Tag a field on AchievementType with [AchievementRequirementData] to configure it here.",
-                            MessageType.Info);
-
-                        break;
+                        EditorGUILayout.HelpBox("Assign a requirement asset, or this achievement can never unlock.", MessageType.Info);
                     }
-
-                    // The CollectableDataDrawer handles all conditional rendering inside this field
-                    EditorGUILayout.PropertyField(
-                        _requirementExtensionProp,
-                        new GUIContent("Requirement"));
 
                     break;
                 }
