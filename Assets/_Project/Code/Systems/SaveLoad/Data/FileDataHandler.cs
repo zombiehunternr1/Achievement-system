@@ -3,6 +3,8 @@ using System.IO;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Text;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 public class FileDataHandler
 {
@@ -36,6 +38,7 @@ public class FileDataHandler
                 {
                     dataToLoad = EncryptDecrypt(dataToLoad);
                 }
+                dataToLoad = ConvertSections(dataToLoad, false);
                 loadedData = JsonUtility.FromJson<GameData>(dataToLoad);
                 if (loadedData == null)
                 {
@@ -137,6 +140,7 @@ public class FileDataHandler
         {
             Directory.CreateDirectory(Path.GetDirectoryName(fullPath));
             string dataToStore = JsonUtility.ToJson(data, true);
+            dataToStore = ConvertSections(dataToStore, true);
             if (_useEncryption)
             {
                 dataToStore = EncryptDecrypt(dataToStore);
@@ -183,6 +187,37 @@ public class FileDataHandler
         {
             Debug.LogError("Failed to delete profile data for profile ID: " + profileId + " at path: " + fullPath + "\n" + exceptionMessage + "!");
         }
+    }
+    private string ConvertSections(string json, bool expand)
+    {
+        JObject root = JObject.Parse(json);
+        JToken sections = root.SelectToken("_sections._values");
+
+        if (sections == null)
+        {
+            return json;
+        }
+
+        foreach (JToken section in sections)
+        {
+            JToken content = section["_json"];
+
+            if (content == null)
+            {
+                continue;
+            }
+
+            if (expand && content.Type == JTokenType.String)
+            {
+                section["_json"] = JToken.Parse(content.Value<string>());
+            }
+            else if (!expand && content.Type != JTokenType.String)
+            {
+                section["_json"] = content.ToString(Formatting.None);
+            }
+        }
+
+        return root.ToString(Formatting.Indented);
     }
     private string EncryptDecrypt(string data)
     {
