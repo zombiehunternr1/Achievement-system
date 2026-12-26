@@ -28,6 +28,7 @@ public class SaveLoadSystem : MonoBehaviour
     private FileDataHandler _dataHandler;
     private string _selectedProfileId = "";
     private bool _isLoading;
+    private bool _isSaveRequested;
 
     private void Awake()
     {
@@ -43,6 +44,10 @@ public class SaveLoadSystem : MonoBehaviour
     private void Start()
     {
         LoadGame();
+    }
+    private void LateUpdate()
+    {
+        WritePendingSave();
     }
 
     public void NewGame()
@@ -65,6 +70,7 @@ public class SaveLoadSystem : MonoBehaviour
 
     private async Task LoadGameAsync()
     {
+        WritePendingSave(); // Ensure any pending save is written before loading
         _gameData = _dataHandler.Load(_selectedProfileId);
 
         if (_gameData == null && _initializeDataIfNull)
@@ -93,15 +99,22 @@ public class SaveLoadSystem : MonoBehaviour
 
     public void SaveGame()
     {
-        if (_disableDataPersistence)
+        if (_disableDataPersistence || _isLoading)
         {
             return;
         }
 
-        if (_isLoading)
+        _isSaveRequested = true;
+    }
+
+    private void WritePendingSave()
+    {
+        if (!_isSaveRequested)
         {
             return;
         }
+
+        _isSaveRequested = false;
 
         if (_gameData == null)
         {
@@ -112,7 +125,6 @@ public class SaveLoadSystem : MonoBehaviour
         _gameData.SetLastUpdated(DateTime.Now.ToBinary());
         SaveAllSystems();
         _dataHandler.Save(_gameData, _selectedProfileId);
-
         EventDispatcher.Raise(_updateProgression, _gameData);
     }
 
@@ -153,5 +165,6 @@ public class SaveLoadSystem : MonoBehaviour
     private void OnApplicationQuit()
     {
         SaveGame();
+        WritePendingSave();
     }
 }
