@@ -23,9 +23,9 @@ MonoBehaviour:
       Data3: -1185649736
       Data4: 354117730
     Path: event:/Normal
-  _isUnlocked: 0
   _rewardTier: 1
   _completionRequirement: 2
+  _requirement: {fileID: 11400000, guid: fde773dbe4b9c404a9d35a646a79c0ff, type: 2}
   _progressionData:
     _isHidden: 0
     _hasProgressionDisplay: 1
@@ -34,11 +34,6 @@ MonoBehaviour:
     _achievementListReference: {fileID: 0}
     _hasCustomGoalAmount: 0
     _customGoalAmount: 0
-  _collectableData:
-    _collectableRequirement: 1
-    _collectableReference: {fileID: 0}
-    _collectableListReference: {fileID: 11400000, guid: 19ce57d8808fda543b3747398e89023a, type: 2}
-    _minimumGoalAmount: 0
   _valueData:
     _valueType: 0
     _isExactAmount: 0
@@ -48,3 +43,8 @@ MonoBehaviour:
     _goalFloatAmount: 0
   _isUnlockedAfterAchievement: 0
   _unlockAfterAchievements: []
+  _collectableData:
+    _collectableRequirement: 1
+    _collectableReference: {fileID: 0}
+    _collectableListReference: {fileID: 11400000, guid: 19ce57d8808fda543b3747398e89023a, type: 2}
+    _minimumGoalAmount: 0

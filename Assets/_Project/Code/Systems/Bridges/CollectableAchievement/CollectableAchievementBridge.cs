@@ -6,10 +6,7 @@ public class CollectableAchievementBridge : MonoBehaviour
     [Header("References")]
     [SerializeField] private AchievementSystem _achievementSystem;
 
-    // Called via EventListenerGroup when _updateProgression fires.
-    // _updateProgression already exists and fires after every load — no new
-    // event channel needed. This corrects collectable progression displays
-    // that the core system left empty during the load pass.
+    // Called via EventListenerGroup when progression is updated
     public void RefreshProgressionDisplays(EventPayload payload)
     {
         List<AchievementType> allAchievements = _achievementSystem.GetAllAchievements();
@@ -18,22 +15,16 @@ public class CollectableAchievementBridge : MonoBehaviour
         {
             AchievementType achievement = allAchievements[i];
 
-            if (achievement.CompletionEnumRequirement != CompletionRequirementType.CollectableRequirement)
+            if (!UsesExternalRequirement(achievement))
             {
                 continue;
             }
 
-            if (achievement.CollectableRequirementData == null)
-            {
-                continue;
-            }
-
-            string progressionDisplay = GetProgressionString(achievement);
-            _achievementSystem.RaiseUIStatus(achievement, progressionDisplay);
+            _achievementSystem.RaiseUIStatus(achievement, GetProgressionString(achievement));
         }
     }
 
-    // Called via EventListenerGroup when a collectable is collected.
+    // Called via EventListenerGroup when a collectable is collected
     public void CheckCollectableRequest(EventPayload payload)
     {
         CollectableItem collectable = EventReader.Get<CollectableItem>(payload);
@@ -44,26 +35,19 @@ public class CollectableAchievementBridge : MonoBehaviour
         {
             AchievementType achievement = allAchievements[i];
 
-            if (_achievementSystem.IsUnlocked(achievement.AchievementId) ||
-                achievement.CompletionEnumRequirement != CompletionRequirementType.CollectableRequirement)
+            if (!UsesExternalRequirement(achievement) || _achievementSystem.IsUnlocked(achievement.AchievementId))
             {
                 continue;
             }
 
-            if (achievement.CollectableRequirementData == null)
+            if (!achievement.Requirement.IsRelatedTo(collectable))
             {
                 continue;
             }
 
-            if (!achievement.CollectableRequirementData.IsRelatedToAchievement(collectable))
-            {
-                continue;
-            }
+            _achievementSystem.RaiseUIStatus(achievement, GetProgressionString(achievement));
 
-            string progressionDisplay = GetProgressionString(achievement);
-            _achievementSystem.RaiseUIStatus(achievement, progressionDisplay);
-
-            if (achievement.CollectableRequirementData.IsRequirementMet(collectable))
+            if (achievement.Requirement.IsMet(collectable))
             {
                 triggeredAchievements.Add(achievement);
             }
@@ -72,25 +56,15 @@ public class CollectableAchievementBridge : MonoBehaviour
         _achievementSystem.ProcessTriggeredAchievements(triggeredAchievements);
     }
 
+    private bool UsesExternalRequirement(AchievementType achievement)
+    {
+        return achievement.CompletionEnumRequirement == CompletionRequirementType.CollectableRequirement
+            && achievement.Requirement != null;
+    }
+
     private string GetProgressionString(AchievementType achievement)
     {
-        switch (achievement.CollectableRequirementData.CollectableRequirement)
-        {
-            case CollectableRequirementType.SingleCollectable:
-                {
-                    (int currentAmount, int totalAmount) = achievement.CollectableRequirementData.GetSingleProgressionDisplay();
-                    return achievement.FormatProgressionDisplay(currentAmount, totalAmount);
-                }
-            case CollectableRequirementType.AllCollectables:
-                {
-                    (int currentAmount, int totalAmount) = achievement.CollectableRequirementData.GetAllProgressionDisplay();
-                    return achievement.FormatProgressionDisplay(currentAmount, totalAmount);
-                }
-            default:
-                {
-                    (int currentAmount, int totalAmount) = achievement.CollectableRequirementData.GetCustomAmountDisplay();
-                    return achievement.FormatProgressionDisplay(currentAmount, totalAmount);
-                }
-        }
+        (int currentAmount, int goalAmount) = achievement.Requirement.GetProgress();
+        return achievement.FormatProgressionDisplay(currentAmount, goalAmount);
     }
 }
