@@ -32,6 +32,7 @@ public class ProgressionData
             return currentAmount + " / " + goalAmount;
         }
         float percentageAmount = Mathf.InverseLerp(0, goalAmount, currentAmount) * 100;
-        return percentageAmount + "%";
+        int wholePercentage = Mathf.FloorToInt(percentageAmount + 0.001f);
+        return wholePercentage + "%";
     }
 }
