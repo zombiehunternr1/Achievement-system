@@ -173,7 +173,7 @@ public class AchievementSystem : MonoBehaviour
     {
         yield return new WaitForSeconds(0.01f);
 
-        if (achievement.CompletionEnumRequirement == CompletionRequirementType.CollectableRequirement)
+        if (achievement.CompletionEnumRequirement == CompletionRequirementType.ExternalRequirement)
         {
             yield break;
         }

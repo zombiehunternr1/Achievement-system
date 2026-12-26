@@ -2,6 +2,6 @@ public enum CompletionRequirementType
 {
     NoRequirement,
     ValueRequirement,
-    CollectableRequirement,
+    ExternalRequirement,
     AchievementRequirement
 }

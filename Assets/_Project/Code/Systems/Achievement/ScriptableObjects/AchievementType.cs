@@ -14,27 +14,6 @@ public class AchievementType : AchievementBase
     [SerializeField] private bool _isUnlockedAfterAchievement;
     [SerializeField] private List<AchievementType> _unlockAfterAchievements;
 
-    // -----------------------------------------------------------------------
-    // COLLECTABLE EXTENSION
-    // This block is the only collectable reference in the core achievement system.
-    // To use this system in a project without collectables:
-    //   - Remove this block (the field and the property below)
-    //   - Remove CollectableData.cs and CollectableAchievementBridge.cs
-    //   - Everything else works without modification
-    // -----------------------------------------------------------------------
-    [AchievementRequirementData]
-    [SerializeField] private CollectableData _collectableData;
-
-    public CollectableData CollectableRequirementData
-    {
-        get
-        {
-            return _collectableData;
-        }
-    }
-    // -----------------------------------------------------------------------
-    // END COLLECTABLE EXTENSION
-    // -----------------------------------------------------------------------
     public AchievementRequirement Requirement
     {
         get
@@ -42,6 +21,7 @@ public class AchievementType : AchievementBase
             return _requirement;
         }
     }
+
     public List<AchievementType> UnlockAfterAchievements
     {
         get
@@ -116,9 +96,8 @@ public class AchievementType : AchievementBase
         _valueData.SetValue(value);
     }
 
-    // Formats a current/goal pair using this achievement's own display settings.
-    // Used by CollectableAchievementBridge to produce the progression string
-    // without AchievementType needing to know about collectable types.
+    // Formats a current/goal pair using this achievement's display settings.
+    // Used by bridges that calculate progress for an external requirement.
     public string FormatProgressionDisplay(float currentAmount, float goalAmount)
     {
         return _progressionData.GetProgressionDisplayType(currentAmount, goalAmount);
@@ -126,11 +105,6 @@ public class AchievementType : AchievementBase
 
     public string GetProgressionDisplay(Func<string, bool> isUnlocked)
     {
-        if (_completionRequirement == CompletionRequirementType.NoRequirement)
-        {
-            return string.Empty;
-        }
-
         switch (_completionRequirement)
         {
             case CompletionRequirementType.ValueRequirement:
@@ -145,8 +119,8 @@ public class AchievementType : AchievementBase
                 }
             default:
                 {
-                    // Collectable progression is computed by CollectableAchievementBridge
-                    // and passed via AchievementSystem.RaiseUIStatus(achievement, progressionDisplay)
+                    // No requirement has no progress. External requirements are
+                    // displayed by their bridge through AchievementSystem.RaiseUIStatus.
                     return string.Empty;
                 }
         }

@@ -123,7 +123,7 @@ public class AchievementTypeEditor : Editor
 
                     break;
                 }
-            case CompletionRequirementType.CollectableRequirement:
+            case CompletionRequirementType.ExternalRequirement:
                 {
                     EditorGUILayout.PropertyField(_requirementProp, new GUIContent("Requirement"));
 

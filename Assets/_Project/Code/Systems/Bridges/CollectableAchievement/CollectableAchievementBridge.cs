@@ -58,7 +58,7 @@ public class CollectableAchievementBridge : MonoBehaviour
 
     private bool UsesExternalRequirement(AchievementType achievement)
     {
-        return achievement.CompletionEnumRequirement == CompletionRequirementType.CollectableRequirement
+        return achievement.CompletionEnumRequirement == CompletionRequirementType.ExternalRequirement
             && achievement.Requirement != null;
     }
 
