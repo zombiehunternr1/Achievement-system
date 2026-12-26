@@ -7,6 +7,7 @@ public class AchievementType : AchievementBase
 {
     [SerializeField] private RewardTier _rewardTier;
     [SerializeField] private CompletionRequirementType _completionRequirement;
+    [SerializeField] private AchievementRequirement _requirement;
     [SerializeField] private ProgressionData _progressionData;
     [SerializeField] private AchievementData _achievementData;
     [SerializeField] private ValueData _valueData;
@@ -34,7 +35,13 @@ public class AchievementType : AchievementBase
     // -----------------------------------------------------------------------
     // END COLLECTABLE EXTENSION
     // -----------------------------------------------------------------------
-
+    public AchievementRequirement Requirement
+    {
+        get
+        {
+            return _requirement;
+        }
+    }
     public List<AchievementType> UnlockAfterAchievements
     {
         get
