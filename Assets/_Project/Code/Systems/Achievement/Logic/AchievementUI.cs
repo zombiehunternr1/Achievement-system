@@ -21,7 +21,30 @@ public class AchievementUI : MonoBehaviour
     private readonly List<AchievementType> _queuedAchievements = new List<AchievementType>();
     private Coroutine _popupCooldownCoroutine;
     private EventInstance _soundEffect;
+    private int FindAchievementIndex(string achievementId)
+    {
+        for (int i = 0; i < _achievementObjects.Count; i++)
+        {
+            if (_achievementObjects[i].AchievementId == achievementId)
+            {
+                return i;
+            }
+        }
 
+        return -1;
+    }
+    private bool IsAchievementQueued(string achievementId)
+    {
+        for (int i = 0; i < _queuedAchievements.Count; i++)
+        {
+            if (_queuedAchievements[i].AchievementId == achievementId)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
     public void SetupAchievementDisplay(EventPayload payload)
     {
         List<AchievementType> allAchievements = EventReader.Get<List<AchievementType>>(payload);
@@ -63,14 +86,12 @@ public class AchievementUI : MonoBehaviour
         }
         AchievementStatusPayload status = EventReader.Get<AchievementStatusPayload>(payload);
         AchievementType achievement = status.Achievement;
-        int objectIndex = _achievementObjects.FindIndex(obj => obj.AchievementId == achievement.AchievementId);
-
+        int objectIndex = FindAchievementIndex(achievement.AchievementId);
         if (objectIndex == -1)
         {
             Debug.LogWarning($"[AchievementUI] No achievement object found matching: {achievement.Title}");
             return;
         }
-
         bool shouldDisplayAsHidden = !status.IsUnlocked && achievement.IsHidden;
         UpdateAchievementObject(objectIndex, achievement, status.IsUnlocked, status.ProgressionDisplay, shouldDisplayAsHidden);
     }
@@ -78,8 +99,9 @@ public class AchievementUI : MonoBehaviour
     public void AchievementUnlocked(EventPayload payload)
     {
         AchievementStatusPayload status = EventReader.Get<AchievementStatusPayload>(payload);
+        string targetId = status.Achievement.AchievementId;
 
-        if (_queuedAchievements.Exists(a => a.AchievementId == status.Achievement.AchievementId))
+        if (IsAchievementQueued(targetId))
         {
             return;
         }
