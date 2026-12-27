@@ -15,4 +15,5 @@
   <Project Path="Systems.Bridges.CollectableAchievement.csproj" />
   <Project Path="FMODUnityResonance.csproj" />
   <Project Path="Systems.Core.Editor.csproj" />
+  <Project Path="UnitTest.csproj" />
 </Solution>
