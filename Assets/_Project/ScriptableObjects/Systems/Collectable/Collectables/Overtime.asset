@@ -31,4 +31,4 @@ MonoBehaviour:
     _currentAmount: 0
     _goalAmount: 7
     _increaseSpeed: 1
-  _collectableCategory: 0
+  _category: {fileID: 0}

@@ -25,6 +25,7 @@ MonoBehaviour:
     Path: event:/Normal
   _rewardTier: 0
   _completionRequirement: 1
+  _requirement: {fileID: 0}
   _progressionData:
     _isHidden: 0
     _hasProgressionDisplay: 0
@@ -42,8 +43,3 @@ MonoBehaviour:
     _goalFloatAmount: 305326.1
   _isUnlockedAfterAchievement: 0
   _unlockAfterAchievements: []
-  _collectableData:
-    _collectableRequirement: 0
-    _collectableReference: {fileID: 0}
-    _collectableListReference: {fileID: 0}
-    _minimumGoalAmount: 0

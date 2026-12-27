@@ -23,12 +23,9 @@ MonoBehaviour:
       Data3: -694181203
       Data4: 1514187033
     Path: event:/Hidden
-  _isUnlocked: 0
   _rewardTier: 0
-  _requirementData:
-    _requiresPreviousAchievementToUnlock: 0
-    _previousAchievementReference: {fileID: 0}
-    _completionRequirement: 0
+  _completionRequirement: 0
+  _requirement: {fileID: 0}
   _progressionData:
     _isHidden: 1
     _hasProgressionDisplay: 0
@@ -37,11 +34,6 @@ MonoBehaviour:
     _achievementListReference: {fileID: 0}
     _hasCustomGoalAmount: 0
     _customGoalAmount: 0
-  _collectableData:
-    _collectableRequirement: 0
-    _collectableReference: {fileID: 0}
-    _collectableListReference: {fileID: 0}
-    _minimumGoalAmount: 0
   _valueData:
     _valueType: 0
     _isExactAmount: 0
@@ -49,3 +41,5 @@ MonoBehaviour:
     _goalIntegerAmount: 0
     _currentFloatAmount: 0
     _goalFloatAmount: 0
+  _isUnlockedAfterAchievement: 0
+  _unlockAfterAchievements: []

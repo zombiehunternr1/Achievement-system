@@ -43,8 +43,3 @@ MonoBehaviour:
     _goalFloatAmount: 0
   _isUnlockedAfterAchievement: 0
   _unlockAfterAchievements: []
-  _collectableData:
-    _collectableRequirement: 0
-    _collectableReference: {fileID: 11400000, guid: cdd4cdbc96706d049a12794646ff339e, type: 2}
-    _collectableListReference: {fileID: 0}
-    _minimumGoalAmount: 0

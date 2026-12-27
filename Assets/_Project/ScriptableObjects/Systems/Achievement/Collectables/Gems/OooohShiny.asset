@@ -49,8 +49,3 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9c757ed23d066384ebf190c2a8a7fd4a, type: 2}
   - {fileID: 11400000, guid: e5539495a79e22643af248c080320e88, type: 2}
   - {fileID: 11400000, guid: 178cf82c0873d4942a5c00f8337b3e6d, type: 2}
-  _collectableData:
-    _collectableRequirement: 2
-    _collectableReference: {fileID: 0}
-    _collectableListReference: {fileID: 11400000, guid: 19ce57d8808fda543b3747398e89023a, type: 2}
-    _minimumGoalAmount: 1

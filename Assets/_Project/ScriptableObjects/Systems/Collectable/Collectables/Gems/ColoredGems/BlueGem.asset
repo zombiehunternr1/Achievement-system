@@ -21,5 +21,4 @@ MonoBehaviour:
     _goalAmount: 0
     _increaseSpeed: 0
   _multiCollectablesStatus: []
-  _collectableCategory: 2
   _category: {fileID: 11400000, guid: 0e45bc703a715934e86774e9a467bbd9, type: 2}

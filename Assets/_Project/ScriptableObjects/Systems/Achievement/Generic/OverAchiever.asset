@@ -23,9 +23,9 @@ MonoBehaviour:
       Data3: -694181203
       Data4: 1514187033
     Path: event:/Hidden
-  _isUnlocked: 0
   _rewardTier: 3
   _completionRequirement: 3
+  _requirement: {fileID: 0}
   _progressionData:
     _isHidden: 0
     _hasProgressionDisplay: 0
@@ -34,11 +34,6 @@ MonoBehaviour:
     _achievementListReference: {fileID: 11400000, guid: 32868580b934e7b45a3e761334a0e790, type: 2}
     _hasCustomGoalAmount: 0
     _customGoalAmount: 0
-  _collectableData:
-    _collectableRequirement: 0
-    _collectableReference: {fileID: 0}
-    _collectableListReference: {fileID: 0}
-    _minimumGoalAmount: 0
   _valueData:
     _valueType: 0
     _isExactAmount: 0
