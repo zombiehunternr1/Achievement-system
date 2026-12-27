@@ -10,6 +10,7 @@ public class CollectableData
     [SerializeField] private CollectableList _collectableListReference;
     [Tooltip("This value is for the minimum amount required per collectable type in the list")]
     [SerializeField] private int _minimumGoalAmount;
+
     public CollectableRequirementType CollectableRequirement
     {
         get
@@ -17,22 +18,26 @@ public class CollectableData
             return _collectableRequirement;
         }
     }
+
     public (int currentAmount, int totalAmount) GetCustomAmountDisplay()
     {
         int currentAmount = GetCurrentCollectedAmountPerCategory();
         int totalAmount = GetUniqueCategoryCount();
         return (currentAmount, totalAmount);
     }
+
     public (int currentAmount, int totalAmount) GetAllProgressionDisplay()
     {
         int currentAmount = 0;
         int totalAmount = 0;
+
         foreach (CollectableItem collectable in _collectableListReference.CollectablesList)
         {
-            if (collectable.CollectableCategory == CollectibleType.None)
+            if (collectable.Category == null)
             {
                 continue;
             }
+
             if (collectable.ItemAmountType == CollectionItemAmount.SingleItem)
             {
                 if (collectable.IsCollected)
@@ -48,11 +53,14 @@ public class CollectableData
                 totalAmount += multiTotal;
             }
         }
+
         return (currentAmount, totalAmount);
     }
+
     public (int currentAmount, int totalAmount) GetSingleProgressionDisplay()
     {
         int currentAmount = 0;
+
         if (_collectableReference.ItemAmountType == CollectionItemAmount.SingleItem)
         {
             if (_collectableReference.IsCollected)
@@ -61,24 +69,30 @@ public class CollectableData
             }
             return (currentAmount, 1);
         }
+
         return CalculateMultiCollectableProgression(_collectableReference);
     }
+
     public bool IsRequirementMet(CollectableItem collectable)
     {
         if (_collectableRequirement == CollectableRequirementType.SingleCollectable)
         {
             return IsItemRequirementMet(collectable);
         }
+
         if (_collectableRequirement == CollectableRequirementType.AllCollectables)
         {
             return AreAllCollectablesRequirementMet();
         }
+
         if (_collectableRequirement == CollectableRequirementType.Custom)
         {
-            return IsCustomGoalRequirementMet(_minimumGoalAmount);
+            return AreCategoriesMeetingGoal(_minimumGoalAmount);
         }
+
         return false;
     }
+
     public bool IsRelatedToAchievement(CollectableItem collectable)
     {
         if (_collectableRequirement == CollectableRequirementType.SingleCollectable)
@@ -88,19 +102,23 @@ public class CollectableData
 
         return _collectableListReference.CollectablesList.Contains(collectable);
     }
-    private Dictionary<CollectibleType, int> GetCollectableTotalPerCategory()
+
+    private Dictionary<CollectableCategory, int> GetCollectableTotalPerCategory()
     {
-        Dictionary<CollectibleType, int> collectedAmountPerCategory = new Dictionary<CollectibleType, int>();
+        Dictionary<CollectableCategory, int> collectedAmountPerCategory = new Dictionary<CollectableCategory, int>();
+
         foreach (CollectableItem collectable in _collectableListReference.CollectablesList)
         {
-            if (collectable.CollectableCategory == CollectibleType.None)
+            if (collectable.Category == null)
             {
                 continue;
             }
-            if (!collectedAmountPerCategory.TryGetValue(collectable.CollectableCategory, out int currentAmount))
+
+            if (!collectedAmountPerCategory.TryGetValue(collectable.Category, out int currentAmount))
             {
                 currentAmount = 0;
             }
+
             if (collectable.ItemAmountType == CollectionItemAmount.SingleItem && collectable.IsCollected)
             {
                 currentAmount++;
@@ -115,36 +133,33 @@ public class CollectableData
                     }
                 }
             }
-            collectedAmountPerCategory[collectable.CollectableCategory] = currentAmount;
+
+            collectedAmountPerCategory[collectable.Category] = currentAmount;
         }
+
         return collectedAmountPerCategory;
     }
+
     private int GetCurrentCollectedAmountPerCategory()
     {
         int totalCategoriesMeetingGoal = 0;
-        Dictionary<CollectibleType, int> collectableTotals = GetCollectableTotalPerCategory();
-        foreach (int total in collectableTotals.Values)
+
+        foreach (int total in GetCollectableTotalPerCategory().Values)
         {
             if (total >= _minimumGoalAmount)
             {
                 totalCategoriesMeetingGoal++;
             }
         }
+
         return totalCategoriesMeetingGoal;
     }
+
     private int GetUniqueCategoryCount()
     {
-        HashSet<CollectibleType> uniqueCategories = new HashSet<CollectibleType>();
-        for (int i = 0; i < _collectableListReference.CollectablesList.Count; i++)
-        {
-            CollectibleType category = _collectableListReference.CollectablesList[i].CollectableCategory;
-            if (category != CollectibleType.None)
-            {
-                uniqueCategories.Add(category);
-            }
-        }
-        return uniqueCategories.Count;
+        return GetCollectableTotalPerCategory().Count;
     }
+
     private (int currentAmount, int totalAmount) CalculateMultiCollectableProgression(CollectableItem collectable)
     {
         int currentAmount = 0;
@@ -157,26 +172,30 @@ public class CollectableData
                 currentAmount++;
             }
         }
+
         return (currentAmount, totalAmount);
     }
+
     private bool AreCategoriesMeetingGoal(int goalAmount)
     {
-        Dictionary<CollectibleType, int> collectableTotals = GetCollectableTotalPerCategory();
-        foreach (KeyValuePair<CollectibleType, int> total in collectableTotals)
+        foreach (int total in GetCollectableTotalPerCategory().Values)
         {
-            if (total.Value < goalAmount)
+            if (total < goalAmount)
             {
                 return false;
             }
         }
+
         return true;
     }
+
     private bool AreRequirementsMetForCollectable(CollectableItem collectable)
     {
         if (collectable.ItemAmountType == CollectionItemAmount.SingleItem)
         {
             return collectable.IsCollected;
         }
+
         for (int i = 0; i < collectable.MultiCollectables; i++)
         {
             if (!collectable.IsCollectedFromList(i))
@@ -184,29 +203,30 @@ public class CollectableData
                 return false;
             }
         }
+
         return true;
     }
+
     private bool IsItemRequirementMet(CollectableItem collectable)
     {
         return AreRequirementsMetForCollectable(collectable) && _collectableReference.IsMatchingId(collectable.CollectableId);
     }
+
     private bool AreAllCollectablesRequirementMet()
     {
         foreach (CollectableItem collectable in _collectableListReference.CollectablesList)
         {
-            if (collectable.CollectableCategory == CollectibleType.None)
+            if (collectable.Category == null)
             {
                 continue;
             }
+
             if (!AreRequirementsMetForCollectable(collectable))
             {
                 return false;
             }
         }
+
         return true;
-    }
-    private bool IsCustomGoalRequirementMet(int goalAmount)
-    {
-        return AreCategoriesMeetingGoal(goalAmount);
     }
 }

@@ -47,3 +47,4 @@ MonoBehaviour:
     _goalAmount: 0
     _increaseSpeed: 0
   _collectableCategory: 1
+  _category: {fileID: 11400000, guid: 865eaf9df38dc5c488763856047b007f, type: 2}

@@ -23,7 +23,7 @@ public class CollectableItemEditor : Editor
 
     private void OnEnable()
     {
-        _collectableCategoryProp = serializedObject.FindProperty("_collectableCategory");
+        _collectableCategoryProp = serializedObject.FindProperty("_category");
         _collectionTypeProp = serializedObject.FindProperty("_collectionType");
         _itemAmountTypeProp = serializedObject.FindProperty("_itemAmountType");
         _singleCollectableStatusProp = serializedObject.FindProperty("_singleCollectableStatus");

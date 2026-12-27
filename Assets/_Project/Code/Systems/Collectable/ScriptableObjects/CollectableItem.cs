@@ -3,13 +3,13 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Collectable", menuName = "Scriptable Objects/Systems/Collectables/Collectable item")]
 public class CollectableItem : CollectableBase
 {
-    [SerializeField] private CollectibleType _collectableCategory;
+    [SerializeField] private CollectableCategory _category;
 
-    public CollectibleType CollectableCategory
+    public CollectableCategory Category
     {
         get
         {
-            return _collectableCategory;
+            return _category;
         }
     }
 
