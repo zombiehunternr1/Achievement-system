@@ -33,6 +33,7 @@ The achievement and collectable systems never reference each other. Scripts in `
 - TextMesh Pro and Unity UI
 - Newtonsoft Json (`com.unity.nuget.newtonsoft-json`)
 - Unity Test Framework (for the tests)
+- Input System (used by the demo scene)
 
 ## Try the demo
 
