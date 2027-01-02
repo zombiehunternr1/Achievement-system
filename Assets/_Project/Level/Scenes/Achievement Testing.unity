@@ -1518,6 +1518,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 313775374}
+  - component: {fileID: 313775375}
   m_Layer: 0
   m_Name: Systems
   m_TagString: Untagged
@@ -1544,6 +1545,21 @@ Transform:
   - {fileID: 1540132922}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &313775375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 313775373}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c90b04f7af54c747ae3d010b8cc2dae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Systems.Core::GameStartup
+  _steps:
+  - {fileID: 869330439}
+  - {fileID: 535528400}
 --- !u!1 &336364296
 GameObject:
   m_ObjectHideFlags: 0
@@ -4184,6 +4200,150 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 723293760}
   m_CullTransparentMesh: 1
+--- !u!1 &762290184
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 762290185}
+  - component: {fileID: 762290186}
+  - component: {fileID: 762290187}
+  m_Layer: 0
+  m_Name: UI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &762290185
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 762290184}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1675812338}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &762290186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 762290184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 404ce4afa19dc374cb8bfb461ef44894, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _setAchievementPopUpInfo: {fileID: 11400000, guid: 57e1092f55f614d4d9686250f62fd288, type: 2}
+  _playPopUpDisplayStatus: {fileID: 11400000, guid: a385ea404abbd784dbde4e1ab65700e8, type: 2}
+  _displayPopupTime: 5
+  _achievementContainerRect: {fileID: 1756146404}
+  _achievementPrefabContainer: {fileID: 6294732766776728015, guid: 9e07bb79bd3673e46a4f8df9c6ba7b64, type: 3}
+--- !u!114 &762290187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 762290184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a0212e7904255c44b3a1c1b10a871ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Systems.Events::EventListenerGroup
+  _listeners:
+  - _channel: {fileID: 11400000, guid: 1a5196975c0cd1c49a70526166a19db5, type: 2}
+    _response:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 762290186}
+          m_TargetAssemblyTypeName: AchievementUI, Systems.Achievement
+          m_MethodName: SetupAchievementDisplay
+          m_Mode: 0
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - _channel: {fileID: 11400000, guid: cb3222d8f2dc12440a7bb944ea942f28, type: 2}
+    _response:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 762290186}
+          m_TargetAssemblyTypeName: AchievementUI, Systems.Achievement
+          m_MethodName: UpdateAchievementStatus
+          m_Mode: 0
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - _channel: {fileID: 11400000, guid: ef03d237ba16f944fad99e4a235f65da, type: 2}
+    _response:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 762290186}
+          m_TargetAssemblyTypeName: AchievementUI, Systems.Achievement
+          m_MethodName: AchievementUnlocked
+          m_Mode: 0
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - _channel: {fileID: 11400000, guid: ae776d20762305f438f60b2ef79cf59d, type: 2}
+    _response:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 762290186}
+          m_TargetAssemblyTypeName: AchievementUI, Systems.Achievement
+          m_MethodName: StartPopupCooldown
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - _channel: {fileID: 11400000, guid: 8ab3a732e2533c343946203d2a3c9f78, type: 2}
+    _response:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 762290186}
+          m_TargetAssemblyTypeName: AchievementUI, Systems.Achievement
+          m_MethodName: ClearAchievementQueue
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &779760550
 GameObject:
   m_ObjectHideFlags: 0
@@ -4640,7 +4800,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 869330440}
-  - component: {fileID: 869330461}
   - component: {fileID: 869330439}
   - component: {fileID: 869330463}
   - component: {fileID: 869330462}
@@ -4685,23 +4844,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 313775374}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &869330461
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 869330438}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 404ce4afa19dc374cb8bfb461ef44894, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _setAchievementPopUpInfo: {fileID: 11400000, guid: 57e1092f55f614d4d9686250f62fd288, type: 2}
-  _playPopUpDisplayStatus: {fileID: 11400000, guid: a385ea404abbd784dbde4e1ab65700e8, type: 2}
-  _displayPopupTime: 5
-  _achievementContainerRect: {fileID: 1756146404}
-  _achievementPrefabContainer: {fileID: 6294732766776728015, guid: 9e07bb79bd3673e46a4f8df9c6ba7b64, type: 3}
 --- !u!114 &869330462
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4715,22 +4857,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EventListenerGroup
   _listeners:
-  - _channel: {fileID: 11400000, guid: ae776d20762305f438f60b2ef79cf59d, type: 2}
-    _response:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 869330461}
-          m_TargetAssemblyTypeName: AchievementUI, Assembly-CSharp
-          m_MethodName: StartPopupCooldown
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
   - _channel: {fileID: 11400000, guid: 8ab3a732e2533c343946203d2a3c9f78, type: 2}
     _response:
       m_PersistentCalls:
@@ -4738,18 +4864,6 @@ MonoBehaviour:
         - m_Target: {fileID: 869330439}
           m_TargetAssemblyTypeName: AchievementSystem, Assembly-CSharp
           m_MethodName: ResetAllAchievements
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-        - m_Target: {fileID: 869330461}
-          m_TargetAssemblyTypeName: AchievementUI, Assembly-CSharp
-          m_MethodName: ClearAchievementQueue
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -4798,54 +4912,6 @@ MonoBehaviour:
         - m_Target: {fileID: 869330439}
           m_TargetAssemblyTypeName: AchievementSystem, Assembly-CSharp
           m_MethodName: UpdateData
-          m_Mode: 0
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-  - _channel: {fileID: 11400000, guid: cb3222d8f2dc12440a7bb944ea942f28, type: 2}
-    _response:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 869330461}
-          m_TargetAssemblyTypeName: AchievementUI, Assembly-CSharp
-          m_MethodName: UpdateAchievementStatus
-          m_Mode: 0
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-  - _channel: {fileID: 11400000, guid: 1a5196975c0cd1c49a70526166a19db5, type: 2}
-    _response:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 869330461}
-          m_TargetAssemblyTypeName: AchievementUI, Assembly-CSharp
-          m_MethodName: SetupAchievementDisplay
-          m_Mode: 0
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-  - _channel: {fileID: 11400000, guid: ef03d237ba16f944fad99e4a235f65da, type: 2}
-    _response:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 869330461}
-          m_TargetAssemblyTypeName: AchievementUI, Assembly-CSharp
-          m_MethodName: AchievementUnlocked
           m_Mode: 0
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -7690,7 +7756,7 @@ RectTransform:
   m_Children:
   - {fileID: 1539872118}
   - {fileID: 631594650}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 762290185}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -11074,7 +11140,7 @@ GameObject:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 762290185}
   - {fileID: 313775374}
   - {fileID: 963194228}
   - {fileID: 705507995}
-  - {fileID: 1675812338}

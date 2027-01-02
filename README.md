@@ -17,7 +17,7 @@ It started a few years ago as a portfolio project to practise Unity editor scrip
 
 | Assembly | What it does | Depends on |
 |---|---|---|
-| `Systems.Core` | Shared utilities | none |
+| `Systems.Core` | Startup order and shared utilities | none |
 | `Systems.Events` | Event channels, listeners and payloads | none |
 | `Systems.SaveLoad` | Stores named save sections without knowing their contents | Core, Events |
 | `Systems.Achievement` | Achievements and their UI | Core, Events, SaveLoad |
@@ -44,6 +44,11 @@ Open `Assets/_Project/Level/Scenes/Achievement Testing` and press Play.
 2. Copy `Code/Core` and `Code/Systems/Events` and `SaveLoad`, then the systems you need. Include the `.meta` files.
 3. For achievements linked to collectables, copy `Achievement`, `Collectable` and `Bridges`.
 4. Create the assets (event channels, achievements and, if needed, collectables) and wire them up as below.
+
+### Startup
+
+Add a `GameStartup` component to the scene and list the startup steps in order: `AchievementSystem` first, then `SaveLoadSystem`. 
+Drag in the components themselves. Without this, nothing is set up or loaded when the game starts.
 
 ### Saving
 

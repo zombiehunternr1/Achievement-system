@@ -1,10 +1,11 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-public class SaveLoadSystem : MonoBehaviour
+public class SaveLoadSystem : MonoBehaviour, IStartupStep
 {
     [Header("File Storage Config")]
     [SerializeField] private string _fileName;
@@ -41,9 +42,24 @@ public class SaveLoadSystem : MonoBehaviour
         InitializeSelectedProfileId();
     }
 
-    private void Start()
+    public IEnumerator Initialize()
     {
-        LoadGame();
+        if (_disableDataPersistence)
+        {
+            yield break;
+        }
+
+        Task loadTask = LoadGameAsync();
+
+        while (!loadTask.IsCompleted)
+        {
+            yield return null;
+        }
+
+        if (loadTask.IsFaulted)
+        {
+            Debug.LogException(loadTask.Exception, this);
+        }
     }
     private void LateUpdate()
     {
