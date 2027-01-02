@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class AchievementSystem : MonoBehaviour
+public class AchievementSystem : MonoBehaviour, IStartupStep
 {
     [Header("Achievement List Reference")]
     [SerializeField] private AchievementTypeList _allAchievementsListReference;
@@ -29,9 +29,10 @@ public class AchievementSystem : MonoBehaviour
         return false;
     }
 
-    private void Start()
+    public IEnumerator Initialize()
     {
         EventDispatcher.Raise(_setupAchievementUI, _allAchievementsListReference.AllAchievements);
+        yield break;
     }
 
     public List<AchievementType> GetAllAchievements()
