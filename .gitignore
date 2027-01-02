@@ -43,14 +43,12 @@ ExportedObj/
 *.mdb
 *.opendb
 *.VC.db
-*.json
 *.log
 
 # Unity3D generated meta files
 *.pidb.meta
 *.pdb.meta
 *.mdb.meta
-*.json.meta
 
 # Unity3D generated file on crash reports
 sysinfo.txt
