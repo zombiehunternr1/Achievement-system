@@ -1,3 +1,6 @@
-Assets/Plugins/FMOD/**/*.bundle text eol=lf
-Assets/Plugins/FMOD/**/Info.plist text eol=lf# Auto detect text files and perform LF normalization
+# Auto detect text files and perform LF normalization
 * text=auto
+
+# FMOD macOS files need LF line endings
+Assets/Plugins/FMOD/**/*.bundle text eol=lf
+Assets/Plugins/FMOD/**/Info.plist text eol=lf
