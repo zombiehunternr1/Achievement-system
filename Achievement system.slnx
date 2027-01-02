@@ -1,19 +1,19 @@
 ﻿<Solution>
-  <Project Path="Systems.Core.csproj" />
-  <Project Path="Assembly-CSharp.csproj" />
-  <Project Path="Systems.Events.csproj" />
-  <Project Path="FMODUnityResonanceEditor.csproj" />
+  <Project Path="Systems.Collectable.csproj" />
+  <Project Path="FMODUnity.csproj" />
   <Project Path="Systems.Achievement.csproj" />
   <Project Path="FMODUnityEditor.csproj" />
-  <Project Path="FMODUnity.csproj" />
-  <Project Path="Systems.Collectable.Editor.csproj" />
-  <Project Path="FMODUnityHaptics.csproj" />
-  <Project Path="Systems.Collectable.csproj" />
+  <Project Path="Systems.Core.csproj" />
+  <Project Path="UnitTest.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Systems.Events.csproj" />
   <Project Path="Systems.SaveLoad.csproj" />
+  <Project Path="FMODUnityResonanceEditor.csproj" />
+  <Project Path="Systems.Bridges.CollectableAchievement.csproj" />
+  <Project Path="Systems.Collectable.Editor.csproj" />
+  <Project Path="FMODUnityResonance.csproj" />
+  <Project Path="FMODUnityHaptics.csproj" />
+  <Project Path="Systems.Core.Editor.csproj" />
   <Project Path="Systems.Achievement.Editor.csproj" />
   <Project Path="Systems.Bridges.CollectableAchievement.Editor.csproj" />
-  <Project Path="Systems.Bridges.CollectableAchievement.csproj" />
-  <Project Path="FMODUnityResonance.csproj" />
-  <Project Path="Systems.Core.Editor.csproj" />
-  <Project Path="UnitTest.csproj" />
 </Solution>
